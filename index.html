@@ -220,7 +220,7 @@
   .babies {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1.15rem;
+    gap: 1.6rem;
   }
   .baby {
     --theme: #b9a7ff;
@@ -247,7 +247,7 @@
     outline: 1px solid var(--glow);
     outline-offset: -7px;
     transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease, outline-color .35s ease;
-    overflow: hidden;
+    overflow: visible;
   }
   .baby:nth-child(even) {
     grid-template-columns: minmax(0, 1fr) 168px;
@@ -305,11 +305,129 @@
     border-radius: 15px;
     overflow: hidden;
     pointer-events: none;
-    background-image: var(--edge-art), var(--edge-art);
-    background-repeat: repeat-x, repeat-x;
-    background-position: left 2px top 0, left 2px bottom 0;
-    background-size: auto 11px, auto 11px;
+    background-image:
+      var(--edge-art), var(--edge-art),
+      repeating-linear-gradient(180deg, var(--line-theme) 0 3px, transparent 3px 9px),
+      repeating-linear-gradient(180deg, var(--line-theme) 0 3px, transparent 3px 9px),
+      radial-gradient(circle, var(--theme) 0 1.5px, transparent 2px),
+      radial-gradient(circle, var(--theme) 0 1.5px, transparent 2px),
+      radial-gradient(circle, var(--theme) 0 1.5px, transparent 2px),
+      radial-gradient(circle, var(--theme) 0 1.5px, transparent 2px);
+    background-repeat: repeat-x, repeat-x, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    background-position:
+      left 2px top 0, left 2px bottom 0,
+      left 0 top 18px, right 0 top 18px,
+      left 2px top 2px, right 2px top 2px, left 2px bottom 2px, right 2px bottom 2px;
+    background-size:
+      auto 11px, auto 11px,
+      1px calc(100% - 36px), 1px calc(100% - 36px),
+      7px 7px, 7px 7px, 7px 7px, 7px 7px;
     opacity: .8;
+  }
+  /* ornate double corner brackets just inside the outer frame */
+  .baby .frame {
+    position: absolute;
+    inset: 3px;
+    border-radius: 20px;
+    pointer-events: none;
+    opacity: .9;
+    background:
+      linear-gradient(var(--theme), var(--theme)) left top / 24px 2px no-repeat,
+      linear-gradient(var(--theme), var(--theme)) left top / 2px 24px no-repeat,
+      linear-gradient(var(--theme), var(--theme)) right top / 24px 2px no-repeat,
+      linear-gradient(var(--theme), var(--theme)) right top / 2px 24px no-repeat,
+      linear-gradient(var(--theme), var(--theme)) left bottom / 24px 2px no-repeat,
+      linear-gradient(var(--theme), var(--theme)) left bottom / 2px 24px no-repeat,
+      linear-gradient(var(--theme), var(--theme)) right bottom / 24px 2px no-repeat,
+      linear-gradient(var(--theme), var(--theme)) right bottom / 2px 24px no-repeat;
+  }
+  .baby .frame::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border-radius: 15px;
+    opacity: .5;
+    background:
+      linear-gradient(var(--line-theme), var(--line-theme)) left top / 9px 1px no-repeat,
+      linear-gradient(var(--line-theme), var(--line-theme)) left top / 1px 9px no-repeat,
+      linear-gradient(var(--line-theme), var(--line-theme)) right top / 9px 1px no-repeat,
+      linear-gradient(var(--line-theme), var(--line-theme)) right top / 1px 9px no-repeat,
+      linear-gradient(var(--line-theme), var(--line-theme)) left bottom / 9px 1px no-repeat,
+      linear-gradient(var(--line-theme), var(--line-theme)) left bottom / 1px 9px no-repeat,
+      linear-gradient(var(--line-theme), var(--line-theme)) right bottom / 9px 1px no-repeat,
+      linear-gradient(var(--line-theme), var(--line-theme)) right bottom / 1px 9px no-repeat;
+  }
+  .baby:hover .frame { opacity: 1; }
+  /* medallion sitting on the top edge */
+  .baby .crest {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 50% 32%, #151b3a, #080c1e 72%);
+    border: 1px solid var(--line-theme);
+    box-shadow: 0 0 0 3px rgba(5, 8, 23, .92), 0 0 18px var(--glow);
+    color: var(--theme);
+    font-size: .82rem;
+    line-height: 1;
+    text-shadow: 0 0 8px var(--theme);
+    z-index: 3;
+    pointer-events: none;
+    transition: box-shadow .35s ease, transform .35s ease;
+  }
+  .baby .crest::before { content: var(--mark); }
+  .baby .crest::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 1px solid var(--line-theme);
+    opacity: .25;
+    animation: crestPulse 4.6s ease-in-out infinite;
+  }
+  @keyframes crestPulse {
+    0%, 100% { transform: scale(.88); opacity: .12; }
+    50% { transform: scale(1.12); opacity: .38; }
+  }
+  .baby:hover .crest {
+    box-shadow: 0 0 0 3px rgba(5, 8, 23, .92), 0 0 26px var(--theme);
+    transform: translateX(-50%) scale(1.06);
+  }
+  /* jewel hanging from the bottom edge */
+  .baby .pendant {
+    position: absolute;
+    bottom: -9px;
+    left: 50%;
+    width: 17px;
+    height: 17px;
+    transform: translateX(-50%) rotate(45deg);
+    background: linear-gradient(135deg, #202748, #080c1e 78%);
+    border: 1px solid var(--line-theme);
+    box-shadow: 0 0 0 3px rgba(5, 8, 23, .92), 0 0 14px var(--glow);
+    z-index: 3;
+    pointer-events: none;
+    transition: box-shadow .35s ease, transform .35s ease;
+  }
+  .baby .pendant::before {
+    content: var(--mark);
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    transform: rotate(-45deg);
+    font-size: .48rem;
+    line-height: 1;
+    color: var(--theme);
+    text-shadow: 0 0 6px var(--theme);
+  }
+  .baby:hover .pendant {
+    box-shadow: 0 0 0 3px rgba(5, 8, 23, .92), 0 0 20px var(--theme);
+    transform: translateX(-50%) rotate(45deg) scale(1.1);
   }
   .baby .edge::before,
   .baby .edge::after {
@@ -353,6 +471,15 @@
     filter: drop-shadow(0 12px 22px rgba(0, 0, 0, .38));
   }
   .baby h3 { font-family: var(--serif); font-weight: 700; font-size: 1.7rem; color: var(--moon); line-height: 1.2; }
+  .baby h3::after {
+    content: "";
+    display: block;
+    width: 58px;
+    height: 1px;
+    margin-top: .45rem;
+    background: linear-gradient(90deg, var(--theme), transparent);
+    opacity: .65;
+  }
   .baby .phase {
     display: inline-flex;
     align-items: center;
@@ -506,6 +633,7 @@
     .baby-art svg { width: 138px; height: 138px; }
     .baby::after { display: none; }
     .baby:nth-child(even)::before { right: .9rem; left: auto; }
+    .baby h3::after { margin-left: auto; margin-right: auto; }
   }
   @media (max-width: 560px) {
     section { padding: 2.3rem 1.25rem; border-radius: 22px; }
@@ -514,7 +642,10 @@
     .baby-art::before { width: 130px; height: 130px; }
     .baby-art svg { width: 128px; height: 128px; }
     .baby h3 { font-size: 1.55rem; }
-    .baby .edge { inset: 7px; background-size: auto 9px, auto 9px; }
+    .baby .edge { inset: 7px; }
+    .baby .frame { inset: 3px; }
+    .baby .crest { top: -11px; width: 24px; height: 24px; font-size: .72rem; }
+    .baby .pendant { bottom: -8px; width: 15px; height: 15px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -605,6 +736,9 @@
       <article class="baby theme-rose">
         <!-- Rose moon: full moon wrapped in cherry blossoms, petals drifting down -->
         <span class="edge" aria-hidden="true"></span>
+        <span class="frame" aria-hidden="true"></span>
+        <span class="crest" aria-hidden="true"></span>
+        <span class="pendant" aria-hidden="true"></span>
         <div class="baby-art">
           <svg viewBox="0 0 120 120" aria-hidden="true">
             <defs>
@@ -660,6 +794,9 @@
       <article class="baby theme-rabbit">
         <!-- Pink moon rabbit resting on a rose crescent -->
         <span class="edge" aria-hidden="true"></span>
+        <span class="frame" aria-hidden="true"></span>
+        <span class="crest" aria-hidden="true"></span>
+        <span class="pendant" aria-hidden="true"></span>
         <div class="baby-art">
           <svg viewBox="0 0 120 120" aria-hidden="true">
             <defs>
@@ -720,6 +857,9 @@
       <article class="baby theme-angel">
         <!-- Golden guardian angel: halo, spread wings and a guiding star -->
         <span class="edge" aria-hidden="true"></span>
+        <span class="frame" aria-hidden="true"></span>
+        <span class="crest" aria-hidden="true"></span>
+        <span class="pendant" aria-hidden="true"></span>
         <div class="baby-art">
           <svg viewBox="0 0 120 120" aria-hidden="true">
             <defs>
@@ -760,6 +900,9 @@
       <article class="baby theme-femboy">
         <!-- Femboy cat: lilac kitty with a pink bow and a heart choker -->
         <span class="edge" aria-hidden="true"></span>
+        <span class="frame" aria-hidden="true"></span>
+        <span class="crest" aria-hidden="true"></span>
+        <span class="pendant" aria-hidden="true"></span>
         <div class="baby-art">
           <svg viewBox="0 0 120 120" aria-hidden="true">
             <defs>
@@ -804,6 +947,9 @@
       <article class="baby theme-actor">
         <!-- Golden actor: spotlight, comedy and tragedy masks, stage sparkle -->
         <span class="edge" aria-hidden="true"></span>
+        <span class="frame" aria-hidden="true"></span>
+        <span class="crest" aria-hidden="true"></span>
+        <span class="pendant" aria-hidden="true"></span>
         <div class="baby-art">
           <svg viewBox="0 0 120 120" aria-hidden="true">
             <defs>
@@ -844,6 +990,9 @@
       <article class="baby theme-navy">
         <!-- Enzo: navy kitty with glowing eyes and a little star on his chest -->
         <span class="edge" aria-hidden="true"></span>
+        <span class="frame" aria-hidden="true"></span>
+        <span class="crest" aria-hidden="true"></span>
+        <span class="pendant" aria-hidden="true"></span>
         <div class="baby-art">
           <svg viewBox="0 0 120 120" aria-hidden="true">
             <defs>
@@ -885,6 +1034,9 @@
       <article class="baby theme-xmas">
         <!-- Madz: pink Christmas tree, warm ornaments and snowflakes -->
         <span class="edge" aria-hidden="true"></span>
+        <span class="frame" aria-hidden="true"></span>
+        <span class="crest" aria-hidden="true"></span>
+        <span class="pendant" aria-hidden="true"></span>
         <div class="baby-art">
           <svg viewBox="0 0 120 120" aria-hidden="true">
             <defs>
