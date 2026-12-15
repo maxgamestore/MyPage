@@ -220,7 +220,7 @@
   .babies {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1.6rem;
+    gap: 6rem;
   }
   .baby {
     --theme: #b9a7ff;
@@ -306,23 +306,39 @@
     overflow: hidden;
     pointer-events: none;
     background-image:
-      var(--edge-art), var(--edge-art),
       repeating-linear-gradient(180deg, var(--line-theme) 0 3px, transparent 3px 9px),
       repeating-linear-gradient(180deg, var(--line-theme) 0 3px, transparent 3px 9px),
       radial-gradient(circle, var(--theme) 0 1.5px, transparent 2px),
       radial-gradient(circle, var(--theme) 0 1.5px, transparent 2px),
       radial-gradient(circle, var(--theme) 0 1.5px, transparent 2px),
       radial-gradient(circle, var(--theme) 0 1.5px, transparent 2px);
-    background-repeat: repeat-x, repeat-x, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
     background-position:
-      left 2px top 0, left 2px bottom 0,
       left 0 top 18px, right 0 top 18px,
       left 2px top 2px, right 2px top 2px, left 2px bottom 2px, right 2px bottom 2px;
     background-size:
-      auto 11px, auto 11px,
       1px calc(100% - 36px), 1px calc(100% - 36px),
       7px 7px, 7px 7px, 7px 7px, 7px 7px;
     opacity: .8;
+  }
+  /* big themed garland straddling the top and bottom borders */
+  .baby .garland {
+    position: absolute;
+    left: -14px;
+    right: -14px;
+    width: calc(100% + 28px);
+    height: 30px;
+    display: block;
+    z-index: 2;
+    pointer-events: none;
+    overflow: visible;
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, .35)) drop-shadow(0 0 8px var(--glow));
+    transition: filter .35s ease;
+  }
+  .baby .garland.top { top: -15px; }
+  .baby .garland.bottom { bottom: -15px; }
+  .baby:hover .garland {
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .4)) drop-shadow(0 0 14px var(--theme));
   }
   /* ornate double corner brackets just inside the outer frame */
   .baby .frame {
@@ -428,6 +444,32 @@
   .baby:hover .pendant {
     box-shadow: 0 0 0 3px rgba(5, 8, 23, .92), 0 0 20px var(--theme);
     transform: translateX(-50%) rotate(45deg) scale(1.1);
+  }
+  /* large per-theme ornaments hanging off the card edges */
+  .card-ornament {
+    position: absolute;
+    display: block;
+    pointer-events: none;
+    z-index: 2;
+    overflow: visible;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .4)) drop-shadow(0 0 12px var(--glow));
+    transition: filter .35s ease;
+  }
+  .orn-tl { top: -56px; left: -28px; width: 92px; height: 92px; animation: ornBob 7s ease-in-out infinite; }
+  .orn-tr { top: -44px; right: -24px; width: 78px; height: 78px; animation: ornBob 8.4s ease-in-out infinite reverse; }
+  .orn-bl { bottom: -34px; left: -24px; width: 78px; height: 78px; animation: ornBob 7.6s ease-in-out infinite; animation-delay: -2.4s; }
+  .orn-br { bottom: -30px; right: -22px; width: 84px; height: 84px; animation: ornBob 9s ease-in-out infinite reverse; animation-delay: -1.2s; }
+  .orn-left { left: -36px; top: 50%; margin-top: -80px; width: 92px; height: 160px; }
+  .orn-right { right: -36px; top: 50%; margin-top: -80px; width: 92px; height: 160px; }
+  .orn-side-l { left: -34px; top: 50%; margin-top: -29px; width: 58px; height: 58px; }
+  .orn-side-r { right: -34px; top: 50%; margin-top: -29px; width: 58px; height: 58px; }
+  .card-ornament.mirror { transform: scaleX(-1); }
+  @keyframes ornBob {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -5px; }
+  }
+  .baby:hover .card-ornament {
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, .45)) drop-shadow(0 0 20px var(--theme));
   }
   .baby .edge::before,
   .baby .edge::after {
@@ -619,6 +661,8 @@
   footer span { color: var(--lilac); }
 
   @media (max-width: 760px) {
+    .card-ornament { display: none; }
+    .babies { gap: 2.5rem; }
     .baby,
     .baby:nth-child(even) {
       grid-template-columns: 1fr;
@@ -655,6 +699,103 @@
 </style>
 </head>
 <body>
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="garland-sam" width="160" height="30" patternUnits="userSpaceOnUse">
+      <g fill="#ff9ec7">
+        <circle cx="24" cy="15" r="11"/>
+        <circle cx="132" cy="16" r="7"/>
+        <path d="M80 25 C72 19 66 14 66 8.5 C66 4.5 69 2 73 2 C76 2 78.5 3.8 80 6.5 C81.5 3.8 84 2 87 2 C91 2 94 4.5 94 8.5 C94 14 88 19 80 25 Z"/>
+      </g>
+      <g fill="none" stroke="#ffe1ea" stroke-width="1.7" stroke-linecap="round">
+        <path d="M24 8 a7 7 0 1 1-5 12 a5 5 0 1 1 6-8"/>
+        <path d="M132 11 a4.5 4.5 0 1 1-3 8"/>
+      </g>
+      <g fill="#9ed6a8">
+        <ellipse cx="142" cy="22" rx="4" ry="1.8" transform="rotate(-28 142 22)"/>
+        <ellipse cx="18" cy="24" rx="4" ry="1.8" transform="rotate(24 18 24)"/>
+      </g>
+      <g fill="#fff4f7">
+        <circle cx="24" cy="15" r="1.2"/><circle cx="80" cy="16" r="1"/><circle cx="132" cy="16" r=".9"/>
+      </g>
+    </pattern>
+    <pattern id="garland-lu" width="160" height="30" patternUnits="userSpaceOnUse">
+      <g fill="#ff9ec7">
+        <path d="M18 27 C13 19 14 6 20 2 C25 8 28 19 27 27 Z"/>
+        <path d="M30 27 C27 18 31 5 38 3 C41 11 40 21 37 27 Z"/>
+        <ellipse cx="82" cy="20" rx="9" ry="7"/>
+        <circle cx="73" cy="12" r="3"/><circle cx="80" cy="9" r="3"/><circle cx="87" cy="10" r="3"/><circle cx="93" cy="14" r="2.6"/>
+        <path d="M128 25 C120 19 114 15 114 9 C114 5 117 2 121 2 C124 2 127 4 128 7 C129 4 132 2 135 2 C139 2 142 5 142 9 C142 15 136 19 128 25 Z"/>
+      </g>
+      <g fill="#ffd3e4">
+        <ellipse cx="82" cy="22" rx="4.6" ry="3.2"/>
+        <path d="M24 22 C22 18 22 10 24 7 C26 10 26 18 24 22Z" opacity=".55"/>
+      </g>
+      <circle cx="128" cy="13" r="1" fill="#fff4f8"/>
+    </pattern>
+    <pattern id="garland-angel" width="160" height="30" patternUnits="userSpaceOnUse">
+      <g fill="#ffe3a3">
+        <path d="M22 2 C31 9 31 21 22 28 C13 21 13 9 22 2Z"/>
+        <path d="M138 2 C147 9 147 21 138 28 C129 21 129 9 138 2Z"/>
+        <path d="M80 3 l3.2 8.2 8.8 .8-6.7 5.7 2 8.6-7.3-4.6-7.3 4.6 2-8.6-6.7-5.7 8.8-.8z"/>
+      </g>
+      <g fill="none" stroke="#fff8e3" stroke-width="1.4" stroke-linecap="round" opacity=".9">
+        <path d="M22 6 V24 M18 10 C21 12 23 14 22 17 M26 10 C23 12 21 14 22 17"/>
+        <path d="M138 6 V24 M134 10 C137 12 139 14 138 17 M142 10 C139 12 137 14 138 17"/>
+      </g>
+      <circle cx="80" cy="14" r="1.4" fill="#fff8e3"/>
+    </pattern>
+    <pattern id="garland-kiro" width="160" height="30" patternUnits="userSpaceOnUse">
+      <g fill="#cbb4ff">
+        <path d="M10 27 L18 3 L38 18 Z"/>
+        <path d="M40 27 L50 8 L62 21 Z"/>
+      </g>
+      <g fill="#ff9ec7">
+        <path d="M92 21 C87 17 83 14 83 10 C83 7.5 85 6 87.3 6 C89.3 6 91 7.2 92 9 C93 7.2 94.7 6 96.7 6 C99 6 101 7.5 101 10 C101 14 97 17 92 21Z"/>
+        <path d="M126 15 C118 6 110 8 111 15 C112 22 120 24 126 15Z"/>
+        <path d="M126 15 C134 6 142 8 141 15 C140 22 132 24 126 15Z"/>
+      </g>
+      <circle cx="126" cy="15" r="3" fill="#ffd3e4"/>
+      <g fill="#ffd3e4"><path d="M22 20 L18 9 L28 15Z" opacity=".6"/><path d="M50 22 L46 12 L56 18Z" opacity=".6"/></g>
+    </pattern>
+    <pattern id="garland-iris" width="160" height="30" patternUnits="userSpaceOnUse">
+      <g fill="#ffd257">
+        <path d="M22 3 l3 8 8.5 .8-6.5 5.5 2 8.5-7-4.5-7 4.5 2-8.5-6.5-5.5 8.5-.8z"/>
+        <path d="M138 3 l3 8 8.5 .8-6.5 5.5 2 8.5-7-4.5-7 4.5 2-8.5-6.5-5.5 8.5-.8z" opacity=".7"/>
+      </g>
+      <g fill="#fff3c4">
+        <path d="M80 7 l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+      </g>
+      <circle cx="80" cy="15" r="2" fill="#fff3c4"/>
+    </pattern>
+    <pattern id="garland-enzo" width="160" height="30" patternUnits="userSpaceOnUse">
+      <g fill="#6ea8ff">
+        <path d="M10 2 a4.6 4.6 0 1 0 4.6 5.6 a3.8 3.8 0 0 1-4.6-5.6z" transform="translate(18 2) scale(2.4)"/>
+        <path d="M138 3 l3 8 8.5 .8-6.5 5.5 2 8.5-7-4.5-7 4.5 2-8.5-6.5-5.5 8.5-.8z" opacity=".7"/>
+      </g>
+      <g fill="#6ea8ff" opacity=".9">
+        <ellipse cx="84" cy="20" rx="9" ry="7"/>
+        <circle cx="75" cy="12" r="3"/><circle cx="82" cy="9" r="3"/><circle cx="89" cy="10" r="3"/><circle cx="95" cy="14" r="2.6"/>
+      </g>
+      <g fill="#9cc4ff"><ellipse cx="84" cy="22" rx="4.6" ry="3.2"/></g>
+      <g fill="#c9dcff"><circle cx="84" cy="6" r="1"/><circle cx="130" cy="8" r="1.2"/></g>
+    </pattern>
+    <pattern id="garland-madz" width="160" height="30" patternUnits="userSpaceOnUse">
+      <g stroke="#ff7fbf" stroke-width="2.6" stroke-linecap="round" fill="none">
+        <path d="M24 2 V28 M11 9 L37 21 M37 9 L11 21"/>
+        <path d="M24 6 l-4-4 M24 6 l4-4 M24 24 l-4 4 M24 24 l4 4"/>
+      </g>
+      <g fill="#ff7fbf"><circle cx="80" cy="14" r="11"/></g>
+      <g fill="none" stroke="#ffe1f0" stroke-width="1.5" opacity=".6"><path d="M70 14 C74 18 86 18 90 14"/></g>
+      <rect x="76" y="1" width="8" height="5" rx="1.5" fill="#ffe1f0"/>
+      <g stroke="#ff9ec7" stroke-width="2.4" stroke-linecap="round" fill="none">
+        <path d="M136 2 V28 M123 9 L149 21 M149 9 L123 21"/>
+      </g>
+      <circle cx="24" cy="15" r="1.6" fill="#ffe1f0"/>
+      <circle cx="136" cy="15" r="1.4" fill="#ffe1f0"/>
+    </pattern>
+  </defs>
+</svg>
 <canvas id="sky" aria-hidden="true"></canvas>
 
 <header>
@@ -734,7 +875,64 @@
     <div class="babies">
 
       <article class="baby theme-rose">
+        <svg class="garland top" aria-hidden="true"><rect width="100%" height="100%" fill="url(#garland-sam)"/></svg>
+        <svg class="garland bottom" aria-hidden="true"><rect width="100%" height="100%" fill="url(#garland-sam)"/></svg>
+        <svg class="card-ornament orn-side-l" viewBox="0 0 80 80" aria-hidden="true">
+          <g fill="#ff9ec7">
+            <ellipse cx="30" cy="30" rx="8" ry="13" transform="rotate(-30 30 30)"/>
+            <ellipse cx="50" cy="30" rx="8" ry="13" transform="rotate(30 50 30)"/>
+            <ellipse cx="40" cy="52" rx="13" ry="8"/>
+            <circle cx="40" cy="38" r="13"/>
+          </g>
+          <path d="M40 26 a12 12 0 1 1 0 24 a8 8 0 0 1 0-16 a4 4 0 0 1 0 8" fill="none" stroke="#ffe1ea" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <svg class="card-ornament orn-side-r" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M40 66 C24 52 14 42 14 30 C14 21 21 15 29 15 C34 15 38 18 40 23 C42 18 46 15 51 15 C59 15 66 21 66 30 C66 42 56 52 40 66Z" fill="#ffb3c1" opacity=".9"/>
+          <path d="M40 57 C29 48 22 40 22 32 C22 27 26 23 30 23 C33 23 37 25 40 29 C43 25 47 23 50 23 C54 23 58 27 58 32 C58 40 51 48 40 57Z" fill="#ff9ec7" opacity=".45"/>
+        </svg>
         <!-- Rose moon: full moon wrapped in cherry blossoms, petals drifting down -->
+        <svg class="card-ornament orn-tl" viewBox="0 0 110 110" aria-hidden="true">
+          <path d="M14 100 C34 90 48 74 58 54" fill="none" stroke="#7a5b4a" stroke-width="3" stroke-linecap="round"/>
+          <g fill="#9ed6a8">
+            <ellipse cx="30" cy="92" rx="9" ry="3.6" transform="rotate(-32 30 92)"/>
+            <ellipse cx="44" cy="79" rx="8" ry="3.2" transform="rotate(30 44 79)"/>
+          </g>
+          <g fill="#ff9ec7">
+            <ellipse cx="31" cy="34" rx="9" ry="15" transform="rotate(-32 31 34)"/>
+            <ellipse cx="55" cy="34" rx="9" ry="15" transform="rotate(32 55 34)"/>
+            <ellipse cx="42" cy="62" rx="15" ry="9"/>
+            <circle cx="42" cy="44" r="16"/>
+            <circle cx="76" cy="62" r="9"/>
+          </g>
+          <g fill="#ff7fa8" opacity=".42">
+            <circle cx="42" cy="44" r="10"/>
+            <circle cx="76" cy="62" r="5.5"/>
+          </g>
+          <g fill="none" stroke="#ffe1ea" stroke-width="1.8" stroke-linecap="round" opacity=".95">
+            <path d="M42 31 a13 13 0 1 1 0 26 a9 9 0 0 1 0-18 a5 5 0 0 1 0 10"/>
+            <path d="M76 54 a8 8 0 1 1 0 16"/>
+          </g>
+          <g fill="#fff4f7" opacity=".9"><circle cx="42" cy="44" r="1.3"/><circle cx="76" cy="62" r="1"/></g>
+        </svg>
+        <svg class="card-ornament orn-tr" viewBox="0 0 90 90" aria-hidden="true">
+          <path d="M45 76 C28 62 14 51 14 36 C14 26 22 20 30 20 C36 20 41 23 45 28 C49 23 54 20 60 20 C68 20 76 26 76 36 C76 51 62 62 45 76 Z" fill="#ffb3c1" opacity=".92"/>
+          <path d="M45 66 C33 56 24 48 24 38 C24 32 29 28 34 28 C38 28 42 31 45 35 C48 31 52 28 56 28 C61 28 66 32 66 38 C66 48 57 56 45 66 Z" fill="#ff9ec7" opacity=".55"/>
+          <g fill="#fff4f7"><circle cx="34" cy="40" r="1.6"/><circle cx="56" cy="40" r="1.6"/><circle cx="45" cy="52" r="1.2"/></g>
+        </svg>
+        <svg class="card-ornament orn-bl" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M12 68 C26 60 36 48 44 34" fill="none" stroke="#7a5b4a" stroke-width="2.4" stroke-linecap="round"/>
+          <g fill="#9ed6a8"><ellipse cx="24" cy="64" rx="7" ry="3" transform="rotate(-30 24 64)"/></g>
+          <g fill="#ff9ec7"><circle cx="48" cy="28" r="13"/></g>
+          <path d="M48 18 a9 9 0 1 1-7 15" fill="none" stroke="#ffe1ea" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <svg class="card-ornament orn-br" viewBox="0 0 80 80" aria-hidden="true">
+          <g fill="#ff9ec7" opacity=".9">
+            <ellipse cx="34" cy="40" rx="12" ry="7" transform="rotate(-24 34 40)"/>
+            <ellipse cx="52" cy="30" rx="10" ry="6" transform="rotate(18 52 30)"/>
+            <ellipse cx="48" cy="54" rx="9" ry="5" transform="rotate(-8 48 54)"/>
+          </g>
+          <path d="M62 60 c-1.4-2-4.6-1.4-4.6 1.3 0 2 2.6 3.3 4.6 5.2 2-1.9 4.6-3.2 4.6-5.2 0-2.7-3.2-3.3-4.6-1.3z" fill="#ffb3c1"/>
+        </svg>
         <span class="edge" aria-hidden="true"></span>
         <span class="frame" aria-hidden="true"></span>
         <span class="crest" aria-hidden="true"></span>
@@ -792,7 +990,61 @@
       </article>
 
       <article class="baby theme-rabbit">
+        <svg class="garland top" aria-hidden="true"><rect width="100%" height="100%" fill="url(#garland-lu)"/></svg>
+        <svg class="garland bottom" aria-hidden="true"><rect width="100%" height="100%" fill="url(#garland-lu)"/></svg>
+        <svg class="card-ornament orn-side-l" viewBox="0 0 80 80" aria-hidden="true">
+          <g fill="#ff9ec7">
+            <ellipse cx="40" cy="50" rx="16" ry="12"/>
+            <ellipse cx="23" cy="33" rx="5.5" ry="7.5" transform="rotate(-18 23 33)"/>
+            <ellipse cx="34" cy="25" rx="5.5" ry="7.5"/>
+            <ellipse cx="46" cy="25" rx="5.5" ry="7.5"/>
+            <ellipse cx="57" cy="33" rx="5.5" ry="7.5" transform="rotate(18 57 33)"/>
+          </g>
+          <g fill="#ffd3e4"><ellipse cx="40" cy="53" rx="8" ry="5.5"/></g>
+        </svg>
+        <svg class="card-ornament orn-side-r" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M40 66 C24 52 14 42 14 30 C14 21 21 15 29 15 C34 15 38 18 40 23 C42 18 46 15 51 15 C59 15 66 21 66 30 C66 42 56 52 40 66Z" fill="#ff9ec7" opacity=".9"/>
+          <path d="M40 57 C29 48 22 40 22 32 C22 27 26 23 30 23 C33 23 37 25 40 29 C43 25 47 23 50 23 C54 23 58 27 58 32 C58 40 51 48 40 57Z" fill="#ffd3e4" opacity=".5"/>
+        </svg>
         <!-- Pink moon rabbit resting on a rose crescent -->
+        <svg class="card-ornament orn-tl" viewBox="0 0 100 130" aria-hidden="true">
+          <path d="M14 126 C2 96 4 44 22 10 C34 30 42 68 38 110 Z" fill="#ff9ec7"/>
+          <path d="M24 114 C16 88 18 50 28 24 C34 42 38 70 36 104 Z" fill="#ffd3e4"/>
+          <path d="M52 126 C46 92 56 44 78 14 C86 40 84 80 74 114 Z" fill="#ff9ec7"/>
+          <path d="M62 114 C58 88 64 52 76 30 C80 50 78 84 70 106 Z" fill="#ffd3e4"/>
+          <g fill="#fff4f8" opacity=".9"><circle cx="30" cy="40" r="1.4"/><circle cx="70" cy="46" r="1.4"/></g>
+        </svg>
+        <svg class="card-ornament orn-tr" viewBox="0 0 90 90" aria-hidden="true">
+          <g fill="#ff9ec7">
+            <ellipse cx="45" cy="58" rx="21" ry="17"/>
+            <ellipse cx="24" cy="38" rx="7" ry="9" transform="rotate(-18 24 38)"/>
+            <ellipse cx="38" cy="28" rx="7" ry="9"/>
+            <ellipse cx="54" cy="28" rx="7" ry="9"/>
+            <ellipse cx="68" cy="38" rx="7" ry="9" transform="rotate(18 68 38)"/>
+          </g>
+          <g fill="#ffd3e4">
+            <ellipse cx="45" cy="61" rx="11" ry="8"/>
+            <ellipse cx="38" cy="34" rx="3.4" ry="5"/><ellipse cx="54" cy="34" rx="3.4" ry="5"/>
+          </g>
+        </svg>
+        <svg class="card-ornament orn-bl" viewBox="0 0 80 80" aria-hidden="true">
+          <g fill="#ff9ec7">
+            <ellipse cx="40" cy="52" rx="18" ry="14"/>
+            <ellipse cx="22" cy="34" rx="6" ry="8" transform="rotate(-18 22 34)"/>
+            <ellipse cx="34" cy="25" rx="6" ry="8"/>
+            <ellipse cx="48" cy="25" rx="6" ry="8"/>
+            <ellipse cx="60" cy="34" rx="6" ry="8" transform="rotate(18 60 34)"/>
+          </g>
+          <g fill="#ffd3e4">
+            <ellipse cx="40" cy="55" rx="9" ry="6.5"/>
+            <ellipse cx="34" cy="30" rx="2.8" ry="4"/><ellipse cx="48" cy="30" rx="2.8" ry="4"/>
+          </g>
+        </svg>
+        <svg class="card-ornament orn-br" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M40 66 C22 52 12 42 12 30 C12 20 20 14 28 14 C34 14 38 17 40 22 C42 17 46 14 52 14 C60 14 68 20 68 30 C68 42 58 52 40 66 Z" fill="#ff9ec7" opacity=".9"/>
+          <path d="M40 56 C29 47 22 40 22 32 C22 27 26 23 30 23 C33 23 37 25 40 29 C43 25 47 23 50 23 C54 23 58 27 58 32 C58 40 51 47 40 56 Z" fill="#ffd3e4" opacity=".6"/>
+          <g fill="#fff4f8"><circle cx="30" cy="35" r="1.3"/><circle cx="50" cy="35" r="1.3"/></g>
+        </svg>
         <span class="edge" aria-hidden="true"></span>
         <span class="frame" aria-hidden="true"></span>
         <span class="crest" aria-hidden="true"></span>
@@ -855,7 +1107,35 @@
       </article>
 
       <article class="baby theme-angel">
+        <svg class="garland top" aria-hidden="true"><rect width="100%" height="100%" fill="url(#garland-angel)"/></svg>
+        <svg class="garland bottom" aria-hidden="true"><rect width="100%" height="100%" fill="url(#garland-angel)"/></svg>
         <!-- Golden guardian angel: halo, spread wings and a guiding star -->
+        <svg class="card-ornament orn-left" viewBox="0 0 130 190" aria-hidden="true">
+          <g fill="#ffe3a3">
+            <path d="M126 22 C88 26 48 52 10 104 C44 98 70 86 90 70 C72 92 52 110 26 124 C56 120 80 108 98 90 C88 108 72 124 52 138 C82 132 104 118 120 98 Z" opacity=".92"/>
+            <path d="M124 66 C100 74 78 90 60 112 C82 106 100 96 116 82 Z" opacity=".55"/>
+          </g>
+          <g fill="none" stroke="#fff8e3" stroke-width="1.4" stroke-linecap="round" opacity=".85">
+            <path d="M112 36 C84 50 56 74 32 106"/>
+            <path d="M100 54 C78 66 58 86 42 108"/>
+            <path d="M90 74 C74 84 60 100 50 114"/>
+            <path d="M112 86 C98 96 86 110 76 124"/>
+          </g>
+          <g fill="#fff8e3" opacity=".85"><circle cx="122" cy="30" r="2"/><circle cx="72" cy="88" r="1.6"/><circle cx="48" cy="128" r="1.3"/></g>
+        </svg>
+        <svg class="card-ornament orn-right mirror" viewBox="0 0 130 190" aria-hidden="true">
+          <g fill="#ffe3a3">
+            <path d="M126 22 C88 26 48 52 10 104 C44 98 70 86 90 70 C72 92 52 110 26 124 C56 120 80 108 98 90 C88 108 72 124 52 138 C82 132 104 118 120 98 Z" opacity=".92"/>
+            <path d="M124 66 C100 74 78 90 60 112 C82 106 100 96 116 82 Z" opacity=".55"/>
+          </g>
+          <g fill="none" stroke="#fff8e3" stroke-width="1.4" stroke-linecap="round" opacity=".85">
+            <path d="M112 36 C84 50 56 74 32 106"/>
+            <path d="M100 54 C78 66 58 86 42 108"/>
+            <path d="M90 74 C74 84 60 100 50 114"/>
+            <path d="M112 86 C98 96 86 110 76 124"/>
+          </g>
+          <g fill="#fff8e3" opacity=".85"><circle cx="122" cy="30" r="2"/><circle cx="72" cy="88" r="1.6"/><circle cx="48" cy="128" r="1.3"/></g>
+        </svg>
         <span class="edge" aria-hidden="true"></span>
         <span class="frame" aria-hidden="true"></span>
         <span class="crest" aria-hidden="true"></span>
@@ -898,7 +1178,51 @@
       </article>
 
       <article class="baby theme-femboy">
+        <svg class="garland top" aria-hidden="true"><rect width="100%" height="100%" fill="url(#garland-kiro)"/></svg>
+        <svg class="garland bottom" aria-hidden="true"><rect width="100%" height="100%" fill="url(#garland-kiro)"/></svg>
+        <svg class="card-ornament orn-side-l" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M40 66 C24 52 14 42 14 30 C14 21 21 15 29 15 C34 15 38 18 40 23 C42 18 46 15 51 15 C59 15 66 21 66 30 C66 42 56 52 40 66Z" fill="#cbb4ff" opacity=".92"/>
+          <path d="M40 57 C29 48 22 40 22 32 C22 27 26 23 30 23 C33 23 37 25 40 29 C43 25 47 23 50 23 C54 23 58 27 58 32 C58 40 51 48 40 57Z" fill="#ff9ec7" opacity=".6"/>
+        </svg>
+        <svg class="card-ornament orn-side-r" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M40 42 C26 18 8 24 10 38 C12 52 28 58 40 42Z" fill="#ff9ec7"/>
+          <path d="M40 42 C54 18 72 24 70 38 C68 52 52 58 40 42Z" fill="#ff9ec7"/>
+          <path d="M40 42 C30 26 20 28 21 37 C22 46 32 50 40 42Z" fill="#ffd3e4" opacity=".7"/>
+          <path d="M40 42 C50 26 60 28 59 37 C58 46 48 50 40 42Z" fill="#ffd3e4" opacity=".7"/>
+          <circle cx="40" cy="42" r="6.5" fill="#ffb3c1"/>
+          <path d="M36 47 L29 66 M44 47 L51 66" stroke="#ff9ec7" stroke-width="3" stroke-linecap="round"/>
+        </svg>
         <!-- Femboy cat: lilac kitty with a pink bow and a heart choker -->
+        <svg class="card-ornament orn-tl" viewBox="0 0 110 100" aria-hidden="true">
+          <path d="M6 98 L20 6 L64 52 Z" fill="#cbb4ff"/>
+          <path d="M20 82 L30 26 L52 52 Z" fill="#ff9ec7" opacity=".85"/>
+          <path d="M62 98 L70 14 L106 58 Z" fill="#cbb4ff"/>
+          <path d="M70 84 L76 34 L96 56 Z" fill="#ff9ec7" opacity=".85"/>
+          <g fill="#fff4ff" opacity=".85"><circle cx="30" cy="44" r="1.4"/><circle cx="80" cy="48" r="1.2"/></g>
+        </svg>
+        <svg class="card-ornament orn-tr" viewBox="0 0 100 90" aria-hidden="true">
+          <path d="M50 40 C30 12 6 18 8 38 C10 58 32 66 50 40 Z" fill="#ff9ec7"/>
+          <path d="M50 40 C70 12 94 18 92 38 C90 58 68 66 50 40 Z" fill="#ff9ec7"/>
+          <path d="M50 40 C36 22 22 26 22 38 C22 50 36 54 50 40 Z" fill="#ffd3e4" opacity=".75"/>
+          <path d="M50 40 C64 22 78 26 78 38 C78 50 64 54 50 40 Z" fill="#ffd3e4" opacity=".75"/>
+          <circle cx="50" cy="40" r="7" fill="#ffb3c1"/>
+          <path d="M46 47 L36 72 M54 47 L64 72" stroke="#ff9ec7" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <svg class="card-ornament orn-bl" viewBox="0 0 80 80" aria-hidden="true">
+          <g fill="#cbb4ff">
+            <ellipse cx="40" cy="52" rx="18" ry="14"/>
+            <ellipse cx="22" cy="34" rx="6" ry="8" transform="rotate(-18 22 34)"/>
+            <ellipse cx="34" cy="25" rx="6" ry="8"/>
+            <ellipse cx="48" cy="25" rx="6" ry="8"/>
+            <ellipse cx="60" cy="34" rx="6" ry="8" transform="rotate(18 60 34)"/>
+          </g>
+          <g fill="#ffd3e4"><ellipse cx="40" cy="55" rx="9" ry="6.5"/></g>
+        </svg>
+        <svg class="card-ornament orn-br" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M40 68 C21 53 10 42 10 29 C10 19 18 12 27 12 C33 12 38 16 40 21 C42 16 47 12 53 12 C62 12 70 19 70 29 C70 42 59 53 40 68 Z" fill="#cbb4ff" opacity=".9"/>
+          <path d="M40 57 C28 47 20 39 20 31 C20 26 24 21 29 21 C33 21 37 24 40 28 C43 24 47 21 51 21 C56 21 60 26 60 31 C60 39 52 47 40 57 Z" fill="#ff9ec7" opacity=".65"/>
+          <g fill="#fff4ff"><circle cx="29" cy="34" r="1.3"/><circle cx="51" cy="34" r="1.3"/></g>
+        </svg>
         <span class="edge" aria-hidden="true"></span>
         <span class="frame" aria-hidden="true"></span>
         <span class="crest" aria-hidden="true"></span>
@@ -945,7 +1269,33 @@
       </article>
 
       <article class="baby theme-actor">
+        <svg class="garland top" aria-hidden="true"><rect width="100%" height="100%" fill="url(#garland-iris)"/></svg>
+        <svg class="garland bottom" aria-hidden="true"><rect width="100%" height="100%" fill="url(#garland-iris)"/></svg>
         <!-- Golden actor: spotlight, comedy and tragedy masks, stage sparkle -->
+        <svg class="card-ornament orn-left" viewBox="0 0 110 140" aria-hidden="true">
+          <path d="M55 6 C86 6 98 28 94 60 C90 96 74 124 55 124 C36 124 20 96 16 60 C12 28 24 6 55 6 Z" fill="#ffd257" opacity=".92"/>
+          <path d="M55 6 C86 6 98 28 94 60 C90 96 74 124 55 124 C36 124 20 96 16 60 C12 28 24 6 55 6 Z" fill="none" stroke="#fff3c4" stroke-width="2" opacity=".6"/>
+          <path d="M30 50 C38 42 48 42 56 50 C48 58 38 58 30 50 Z" fill="#2a1f06"/>
+          <path d="M54 50 C62 42 72 42 80 50 C72 58 62 58 54 50 Z" fill="#2a1f06"/>
+          <path d="M34 82 C46 96 64 96 76 82" fill="none" stroke="#2a1f06" stroke-width="4.5" stroke-linecap="round"/>
+          <g fill="#fff3c4" opacity=".9"><circle cx="55" cy="28" r="1.7"/><circle cx="34" cy="70" r="1.5"/><circle cx="76" cy="70" r="1.5"/></g>
+        </svg>
+        <svg class="card-ornament orn-right mirror" viewBox="0 0 110 140" aria-hidden="true">
+          <path d="M55 6 C86 6 98 28 94 60 C90 96 74 124 55 124 C36 124 20 96 16 60 C12 28 24 6 55 6 Z" fill="#f0b93f" opacity=".9"/>
+          <path d="M55 6 C86 6 98 28 94 60 C90 96 74 124 55 124 C36 124 20 96 16 60 C12 28 24 6 55 6 Z" fill="none" stroke="#fff3c4" stroke-width="2" opacity=".55"/>
+          <path d="M30 50 C38 42 48 42 56 50 C48 58 38 58 30 50 Z" fill="#2a1f06"/>
+          <path d="M54 50 C62 42 72 42 80 50 C72 58 62 58 54 50 Z" fill="#2a1f06"/>
+          <path d="M34 94 C46 80 64 80 76 94" fill="none" stroke="#2a1f06" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M80 64 c2 4 4 6 4 9 a4 4 0 0 1-8 0 c0-3 2-5 4-9z" fill="#fff3c4" opacity=".85"/>
+        </svg>
+        <svg class="card-ornament orn-tr" viewBox="0 0 90 90" aria-hidden="true">
+          <path d="M45 6 l7 19 20 2-15 13 4 20-16-11-16 11 4-20-15-13 20-2z" fill="#ffd257" opacity=".92"/>
+          <path d="M45 20 l4 10 11 1-8 7 2 11-9-6-9 6 2-11-8-7 11-1z" fill="#fff3c4" opacity=".55"/>
+        </svg>
+        <svg class="card-ornament orn-bl" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M40 8 l5.5 15 16 1.6-12 10.4 3.2 16-12.7-8.8-12.7 8.8 3.2-16-12-10.4 16-1.6z" fill="#ffd257" opacity=".85"/>
+          <g fill="#fff3c4"><circle cx="14" cy="16" r="1.6"/><circle cx="66" cy="20" r="1.3"/><circle cx="60" cy="60" r="1.6"/></g>
+        </svg>
         <span class="edge" aria-hidden="true"></span>
         <span class="frame" aria-hidden="true"></span>
         <span class="crest" aria-hidden="true"></span>
@@ -988,7 +1338,42 @@
       </article>
 
       <article class="baby theme-navy">
+        <svg class="garland top" aria-hidden="true"><rect width="100%" height="100%" fill="url(#garland-enzo)"/></svg>
+        <svg class="garland bottom" aria-hidden="true"><rect width="100%" height="100%" fill="url(#garland-enzo)"/></svg>
+        <svg class="card-ornament orn-side-l" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M74 10 a44 44 0 1 0 0 88 a36 36 0 1 1 0-88z" transform="translate(15 18) scale(.32)" fill="#6ea8ff" opacity=".75"/>
+          <g fill="#9cc4ff"><circle cx="60" cy="22" r="1.6"/><circle cx="20" cy="56" r="1.2"/></g>
+        </svg>
+        <svg class="card-ornament orn-side-r" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M40 8 l6.5 17.5 18.5 1.8-14 12 3.8 18.3-14.8-10-14.8 10 3.8-18.3-14-12 18.5-1.8z" fill="#6ea8ff" opacity=".85"/>
+          <path d="M40 20 l3.8 10.2 10.8 1-8.2 7 2.2 10.7-8.6-5.9-8.6 5.9 2.2-10.7-8.2-7 10.8-1z" fill="#c9dcff" opacity=".45"/>
+        </svg>
         <!-- Enzo: navy kitty with glowing eyes and a little star on his chest -->
+        <svg class="card-ornament orn-tl" viewBox="0 0 110 100" aria-hidden="true">
+          <path d="M6 98 L22 6 L64 54 Z" fill="#3d6fd6"/>
+          <path d="M20 82 L30 28 L52 54 Z" fill="#6ea8ff" opacity=".8"/>
+          <path d="M62 98 L70 16 L106 60 Z" fill="#3d6fd6"/>
+          <path d="M70 84 L76 36 L94 58 Z" fill="#6ea8ff" opacity=".8"/>
+          <g fill="#c9dcff" opacity=".9"><circle cx="30" cy="46" r="1.4"/><circle cx="80" cy="50" r="1.1"/></g>
+        </svg>
+        <svg class="card-ornament orn-tr" viewBox="0 0 110 110" aria-hidden="true">
+          <path d="M74 10 a44 44 0 1 0 0 88 a36 36 0 1 1 0-88z" fill="#6ea8ff" opacity=".5"/>
+          <g fill="#9cc4ff"><circle cx="84" cy="28" r="2"/><circle cx="94" cy="52" r="1.5"/><circle cx="80" cy="74" r="1.7"/><circle cx="62" cy="18" r="1.2"/></g>
+        </svg>
+        <svg class="card-ornament orn-bl" viewBox="0 0 80 80" aria-hidden="true">
+          <g fill="#3d6fd6">
+            <ellipse cx="40" cy="52" rx="18" ry="14"/>
+            <ellipse cx="22" cy="34" rx="6" ry="8" transform="rotate(-18 22 34)"/>
+            <ellipse cx="34" cy="25" rx="6" ry="8"/>
+            <ellipse cx="48" cy="25" rx="6" ry="8"/>
+            <ellipse cx="60" cy="34" rx="6" ry="8" transform="rotate(18 60 34)"/>
+          </g>
+          <g fill="#6ea8ff"><ellipse cx="40" cy="55" rx="9" ry="6.5"/></g>
+        </svg>
+        <svg class="card-ornament orn-br" viewBox="0 0 90 90" aria-hidden="true">
+          <path d="M45 8 l7 19 20 2-15 13 4 20-16-11-16 11 4-20-15-13 20-2z" fill="#6ea8ff" opacity=".8"/>
+          <path d="M45 22 l4 10 11 1-8 7 2 11-9-6-9 6 2-11-8-7 11-1z" fill="#c9dcff" opacity=".45"/>
+        </svg>
         <span class="edge" aria-hidden="true"></span>
         <span class="frame" aria-hidden="true"></span>
         <span class="crest" aria-hidden="true"></span>
@@ -1032,7 +1417,64 @@
       </article>
 
       <article class="baby theme-xmas">
+        <svg class="garland top" aria-hidden="true"><rect width="100%" height="100%" fill="url(#garland-madz)"/></svg>
+        <svg class="garland bottom" aria-hidden="true"><rect width="100%" height="100%" fill="url(#garland-madz)"/></svg>
+        <svg class="card-ornament orn-side-l" viewBox="0 0 80 80" aria-hidden="true">
+          <g stroke="#ff7fbf" stroke-width="3" stroke-linecap="round" fill="none">
+            <path d="M40 6 V74 M10 23 L70 57 M70 23 L10 57"/>
+            <path d="M40 14 l-5-5 M40 14 l5-5 M40 66 l-5 5 M40 66 l5 5"/>
+            <path d="M20 32 l-6-2 M20 32 l2-6 M60 48 l6 2 M60 48 l-2 6"/>
+            <path d="M60 32 l6-2 M60 32 l-2-6 M20 48 l-6 2 M20 48 l2 6"/>
+          </g>
+          <circle cx="40" cy="40" r="3.5" fill="#ffe1f0"/>
+        </svg>
+        <svg class="card-ornament orn-side-r" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="42" r="22" fill="#ff7fbf"/>
+          <circle cx="40" cy="42" r="22" fill="none" stroke="#ffe1f0" stroke-width="1.4" opacity=".5"/>
+          <path d="M19 42 C28 50 52 50 61 42" fill="none" stroke="#ffe1f0" stroke-width="2" opacity=".55"/>
+          <path d="M23 32 C32 39 48 39 57 32" fill="none" stroke="#ffe1f0" stroke-width="1.6" opacity=".4"/>
+          <rect x="34" y="14" width="12" height="8" rx="2" fill="#ffe1f0"/>
+          <path d="M40 14 C35 7 28 10 31 14 Z" fill="#ffe1f0"/>
+        </svg>
         <!-- Madz: pink Christmas tree, warm ornaments and snowflakes -->
+        <svg class="card-ornament orn-tl" viewBox="0 0 100 100" aria-hidden="true">
+          <g stroke="#ff7fbf" stroke-width="3.2" stroke-linecap="round" fill="none">
+            <path d="M50 6 V94"/>
+            <path d="M12 28 L88 72"/>
+            <path d="M88 28 L12 72"/>
+            <path d="M50 16 l-7-7 M50 16 l7-7 M50 84 l-7 7 M50 84 l7 7"/>
+            <path d="M22 34 l-9-3 M22 34 l3-9 M78 66 l9 3 M78 66 l-3 9"/>
+            <path d="M78 34 l9-3 M78 34 l-3-9 M22 66 l-9 3 M22 66 l3 9"/>
+          </g>
+          <circle cx="50" cy="50" r="4.5" fill="#ffe1f0"/>
+        </svg>
+        <svg class="card-ornament orn-tr" viewBox="0 0 100 100" aria-hidden="true">
+          <g stroke="#ff9ec7" stroke-width="3" stroke-linecap="round" fill="none">
+            <path d="M50 8 V92"/>
+            <path d="M14 29 L86 71"/>
+            <path d="M86 29 L14 71"/>
+            <path d="M50 18 l-6-6 M50 18 l6-6 M50 82 l-6 6 M50 82 l6 6"/>
+            <path d="M24 35 l-8-3 M24 35 l3-8 M76 65 l8 3 M76 65 l-3 8"/>
+            <path d="M76 35 l8-3 M76 35 l-3-8 M24 65 l-8 3 M24 65 l3 8"/>
+          </g>
+          <circle cx="50" cy="50" r="4" fill="#ffe1f0"/>
+        </svg>
+        <svg class="card-ornament orn-bl" viewBox="0 0 80 80" aria-hidden="true">
+          <rect x="10" y="30" width="56" height="44" rx="4" fill="#ff7fbf" opacity=".92"/>
+          <rect x="5" y="20" width="66" height="15" rx="3" fill="#ff9ec7"/>
+          <path d="M40 20 V74" stroke="#ffe1f0" stroke-width="6"/>
+          <path d="M40 20 C28 4 12 12 20 22 C26 29 35 24 40 20 Z" fill="#ffe1f0"/>
+          <path d="M40 20 C52 4 68 12 60 22 C54 29 45 24 40 20 Z" fill="#ffe1f0"/>
+          <g fill="#fff0f7"><circle cx="22" cy="48" r="1.5"/><circle cx="58" cy="50" r="1.2"/></g>
+        </svg>
+        <svg class="card-ornament orn-br" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="38" r="24" fill="#ff7fbf"/>
+          <circle cx="40" cy="38" r="24" fill="none" stroke="#ffe1f0" stroke-width="1.4" opacity=".5"/>
+          <path d="M16 38 C26 46 54 46 64 38" fill="none" stroke="#ffe1f0" stroke-width="2" opacity=".55"/>
+          <path d="M20 26 C30 34 50 34 60 26" fill="none" stroke="#ffe1f0" stroke-width="1.6" opacity=".4"/>
+          <rect x="34" y="10" width="12" height="9" rx="2" fill="#ffe1f0"/>
+          <path d="M40 10 C35 2 27 5 30 10 Z" fill="#ffe1f0"/>
+        </svg>
         <span class="edge" aria-hidden="true"></span>
         <span class="frame" aria-hidden="true"></span>
         <span class="crest" aria-hidden="true"></span>
