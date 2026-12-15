@@ -1015,6 +1015,36 @@
   .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flameDance 1.3s ease-in-out infinite; }
   @keyframes flameDance { 0%, 100% { transform: scale(1, 1) skewX(0deg); } 30% { transform: scale(.94, 1.08) skewX(-2.5deg); } 65% { transform: scale(1.04, .95) skewX(2deg); } }
   @media (prefers-reduced-motion: reduce) { .wingL, .wingR, .flame { animation: none; } }
+
+  /* ===== deeper cards: traits row + art animations + tighter garlands ===== */
+  .baby .traits { display: flex; flex-wrap: wrap; gap: .5rem .7rem; margin-top: .95rem; list-style: none; padding: 0; }
+  .baby .traits li {
+    display: flex; align-items: center; gap: .5rem;
+    padding: .38rem .7rem .38rem .45rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-theme);
+    background: linear-gradient(180deg, var(--glow), rgba(255, 255, 255, .02));
+    font-size: .8rem; line-height: 1.25; text-align: left;
+  }
+  .baby .traits svg { flex: 0 0 auto; width: 1.15rem; height: 1.15rem; color: var(--theme); }
+  .baby .traits b { display: block; color: var(--moon); font-family: var(--sans); font-weight: 700; font-size: .78rem; letter-spacing: .02em; }
+  .baby .traits em { display: block; color: var(--silver); font-style: normal; font-size: .7rem; opacity: .85; }
+  .baby:nth-child(even) .traits { justify-content: flex-end; }
+  @media (max-width: 760px) { .baby .traits { justify-content: center; } }
+
+  /* keep the tall theme garlands from crowding their neighbours */
+  .babies { gap: 5.8rem; }
+  .baby .garland.top { top: -20px; }
+  .baby .garland.bottom { bottom: -20px; }
+  .baby .card-ornament.orn-tl, .baby .card-ornament.orn-tl-ticket { z-index: 1; }
+  @media (max-width: 760px) { .babies { gap: 4.6rem; } }
+
+  .wingL, .wingR { transform-box: fill-box; transform-origin: 88% 55%; animation: wingFlap 4.8s ease-in-out infinite; }
+  .wingR { transform-origin: 12% 55%; animation-delay: -.6s; }
+  @keyframes wingFlap { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+  .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flameDance 1.3s ease-in-out infinite; }
+  @keyframes flameDance { 0%, 100% { transform: scale(1, 1) skewX(0deg); } 30% { transform: scale(.94, 1.08) skewX(-2.5deg); } 65% { transform: scale(1.04, .95) skewX(2deg); } }
+  @media (prefers-reduced-motion: reduce) { .wingL, .wingR, .flame { animation: none; } }
 </style>
 </head>
 <body>
@@ -1638,7 +1668,7 @@
         </div>
       </article>
 
-                                    <article class="baby theme-angel">
+                                          <article class="baby theme-angel">
         <svg class="garland top" aria-hidden="true"><rect width="100%" height="100%" fill="url(#garland-angel)"/></svg>
         <svg class="garland bottom" aria-hidden="true"><rect width="100%" height="100%" fill="url(#garland-angel)"/></svg>
         <!-- Golden guardian angel: sculpted wings, halo, candle, lyre and guiding star -->
@@ -1897,7 +1927,7 @@
         </div>
       </article>
 
-                                    <article class="baby theme-femboy">
+                                          <article class="baby theme-femboy">
         <svg class="garland top" aria-hidden="true"><rect width="100%" height="100%" fill="url(#garland-kiro)"/></svg>
         <svg class="garland bottom" aria-hidden="true"><rect width="100%" height="100%" fill="url(#garland-kiro)"/></svg>
         <svg class="card-ornament orn-side-l" viewBox="0 0 80 80" aria-hidden="true">
@@ -2272,7 +2302,7 @@
         </div>
       </article>
 
-                                    <article class="baby theme-navy">
+                                          <article class="baby theme-navy">
         <svg class="garland top" aria-hidden="true"><rect width="100%" height="100%" fill="url(#garland-enzo)"/></svg>
         <svg class="garland bottom" aria-hidden="true"><rect width="100%" height="100%" fill="url(#garland-enzo)"/></svg>
         <svg class="card-ornament orn-left" viewBox="0 0 80 80" aria-hidden="true">
@@ -2284,7 +2314,7 @@
           <g stroke="#6ea8ff" stroke-width="1.6" stroke-linecap="round" opacity=".85"><path d="M40 12 V68 M18 24 L62 56 M62 24 L18 56"/></g>
           <circle cx="40" cy="40" r="7" fill="#6ea8ff"/>
         </svg>
-        <!-- Enzo: navy kitty with a star on his chest, a collar tag and a crescent -->
+        <!-- Enzo: navy kitty with a star tag, collar bell and a crescent -->
         <svg class="card-ornament orn-tl" viewBox="0 0 110 100" aria-hidden="true">
           <path d="M6 98 L22 6 L64 54 Z" fill="#2f5cc2"/>
           <path d="M20 82 L30 28 L52 54 Z" fill="#6ea8ff" opacity=".85"/>
@@ -2366,9 +2396,10 @@
             <!-- body / chest -->
             <ellipse cx="80" cy="108" rx="25" ry="23" fill="url(#enzoBody)" stroke="#4f79c9" stroke-width="1"/>
             <ellipse cx="80" cy="116" rx="12" ry="11" fill="#3b63b0" opacity=".7"/>
-            <!-- star on chest -->
-            <path d="M80 85 l3.4 7.6 8.2 .8-6.2 5.4 1.8 8-7.2-4.4-7.2 4.4 1.8-8-6.2-5.4 8.2-.8z" fill="url(#enzoStar)" stroke="#e6f2ff" stroke-width=".5"/>
-            <circle cx="80" cy="96.6" r="1.6" fill="#fff" opacity=".85"/>
+            <!-- pale chest ruff -->
+            <g fill="none" stroke="#6ea8ff" stroke-width=".8" stroke-linecap="round" opacity=".45">
+              <path d="M73 112 C74 114 76 115 78 115"/><path d="M82 115 C84 115 86 114 87 112"/><path d="M77 117 C78 118.4 82 118.4 83 117"/>
+            </g>
             <!-- front paws with toe beans -->
             <ellipse cx="62" cy="125" rx="9" ry="6.2" fill="#27488c" stroke="#4f79c9" stroke-width=".8"/>
             <ellipse cx="98" cy="125" rx="9" ry="6.2" fill="#27488c" stroke="#4f79c9" stroke-width=".8"/>
@@ -2454,7 +2485,7 @@
           <p>Certified kitty. The softest energy in the group chat.</p>
           <ul class="traits">
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9 L6 3 L11 7 M19 9 L18 3 L13 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="12" cy="13" rx="8" ry="7" fill="currentColor"/><circle cx="9" cy="12.6" r="1.3" fill="#0b1226"/><circle cx="15" cy="12.6" r="1.3" fill="#0b1226"/><path d="M12 15 l-1.4 1.2 1.4 1.2 1.4-1.2z" fill="#0b1226"/></svg><span><b>Certified kitty</b><em>a real navy cat</em></span></li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 l2.4 5.4 5.9 .6-4.4 4 1.3 5.8L12 15.8 6.8 18.8 8.1 13 3.7 9l5.9-.6z" fill="currentColor"/></svg><span><b>Chest star</b><em>a little guiding light</em></span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 l2.4 5.4 5.9 .6-4.4 4 1.3 5.8L12 15.8 6.8 18.8 8.1 13 3.7 9l5.9-.6z" fill="currentColor"/></svg><span><b>Star tag</b><em>a little guiding light</em></span></li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.6 18.6 C8 15 15 15 15.4 18.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><b>Collar tag</b><em>the softest one here</em></span></li>
           </ul>
         </div>
