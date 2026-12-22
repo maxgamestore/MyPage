@@ -109,6 +109,64 @@
   .gl { fill: var(--panel, var(--paper)); stroke: none; }
   .shade { fill: currentColor; opacity: .07; }
 
+  /* ---------- discord profile pictures ---------- */
+  .pfp {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(100%, 212px);
+    aspect-ratio: 1;
+    margin-inline: auto;
+  }
+  .pfp-halo {
+    position: absolute;
+    inset: 0;
+    border: 1.3px dashed rgba(var(--ink-rgb), .34);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .pfp-frame {
+    position: relative;
+    width: 87%;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    background: var(--art);
+    box-shadow: 5px 6px 0 rgba(var(--ink-rgb), .12);
+    transition: transform .3s ease;
+  }
+  .pfp-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity .35s ease;
+  }
+  .pfp.has-pfp .pfp-img { opacity: 1; }
+  .pfp-fallback {
+    position: absolute;
+    inset: 12%;
+    display: grid;
+    place-items: center;
+  }
+  .pfp-fallback svg { width: 100%; height: auto; max-height: 100%; }
+  .pfp.has-pfp .pfp-fallback { visibility: hidden; }
+  .pfp-spark {
+    position: absolute;
+    top: 2%;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    color: var(--ink);
+    opacity: .8;
+  }
+  .baby:hover .pfp-frame { transform: rotate(-1.2deg) scale(1.03); }
+
   /* ---------- hero ---------- */
   .hero {
     display: grid;
@@ -158,8 +216,11 @@
   }
   .btn:hover { background: var(--ink); color: var(--paper); transform: translate(-2px, -2px); box-shadow: 5px 5px 0 rgba(var(--ink-rgb), .35); }
   .btn:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 rgba(var(--ink-rgb), .85); }
-  .hero-art { --panel: var(--paper); justify-self: center; width: min(100%, 470px); }
-  .hero-art svg { width: 100%; height: auto; overflow: visible; }
+  .hero-art { --panel: var(--paper); justify-self: center; width: min(100%, 440px); }
+  .pfp--hero { width: 100%; }
+  .pfp--hero .pfp-halo { inset: 2%; }
+  .pfp--hero .pfp-frame { width: 86%; background: var(--paper); box-shadow: 8px 9px 0 rgba(var(--ink-rgb), .12); }
+  .pfp--hero .pfp-spark { top: 0; right: 2%; width: 30px; height: 30px; }
   @media (max-width: 860px) {
     .hero { grid-template-columns: 1fr; gap: .6rem; padding-top: 2rem; }
     .hero-art { width: min(80%, 360px); }
@@ -227,14 +288,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 12px 16px 4px;
+    min-height: 248px;
+    padding: 20px 16px;
     background:
       radial-gradient(rgba(var(--ink-rgb), .14) 1px, transparent 1.4px) 0 0 / 17px 17px,
       var(--art);
     border-bottom: 1.5px dashed rgba(var(--ink-rgb), .38);
   }
-  .baby-art svg { width: min(100%, 265px); height: auto; margin-inline: auto; transition: transform .3s ease; }
-  .baby:hover .baby-art svg { transform: rotate(-1.4deg) scale(1.03); }
   .baby-body { padding: 1rem 1.45rem 1.35rem; }
   .baby h3 {
     margin: 0;
@@ -275,9 +335,10 @@
       align-self: stretch;
       border-bottom: 0;
       border-right: 1.5px dashed rgba(var(--ink-rgb), .38);
-      padding: 14px 22px;
+      padding: 16px 22px;
+      min-height: 270px;
     }
-    .baby.wide .baby-art svg { width: min(100%, 290px); }
+    .baby.wide .pfp { width: min(100%, 226px); }
     .baby.wide .baby-body { padding: 1.6rem 2.5rem; }
     .baby.wide h3 { font-size: 1.95rem; }
     .baby.wide p { font-size: 1.05rem; }
@@ -326,7 +387,7 @@
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .tw { animation: none; }
-    .baby, .baby-art svg, .btn, .socials a, .socials a svg { transition: none; }
+    .baby, .pfp-frame, .pfp-img, .btn, .socials a, .socials a svg { transition: none; }
   }
 </style>
 </head>
@@ -357,8 +418,13 @@
         <a class="btn" href="#socials">Find me</a>
       </nav>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg class="art-svg" viewBox="0 0 420 380">
+    <div class="hero-art">
+      <div class="pfp pfp--hero" data-pfp="moonie">
+        <span class="pfp-halo" aria-hidden="true"></span>
+        <span class="pfp-frame">
+          <img class="pfp-img" alt="Moonie's Discord profile picture" width="512" height="512" decoding="async" referrerpolicy="no-referrer">
+          <span class="pfp-fallback" aria-hidden="true">
+<svg class="art-svg" viewBox="0 0 420 380">
         <circle class="th" cx="210" cy="190" r="176" stroke-dasharray="2 9"/>
         <path class="fg" d="M204 40 A150 150 0 1 0 351 241 A126 126 0 1 1 204 40 Z"/>
         <path class="th" d="M213 76 A128 128 0 1 0 329 246"/>
@@ -397,6 +463,10 @@
           <path class="dn" d="M132 61 C145 58 157 54 168 50 M133 66 C145 67 157 70 166 74 M130 71 C140 76 148 82 154 88"/>
         </g>
       </svg>
+          </span>
+        </span>
+        <svg class="pfp-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.2l2.4 8.4 8.4 2.4-8.4 2.4-2.4 8.4-2.4-8.4-8.4-2.4 8.4-2.4z" fill="currentColor"/></svg>
+      </div>
     </div>
   </section>
 
@@ -427,7 +497,12 @@
 
       <article class="baby">
         <div class="baby-art">
-          <svg class="art-svg" viewBox="0 0 240 200" role="img" aria-label="Ink drawing of a moon wrapped in blossoms">
+          <div class="pfp" data-pfp="sam">
+            <span class="pfp-halo" aria-hidden="true"></span>
+            <span class="pfp-frame">
+              <img class="pfp-img" alt="Sam's Discord profile picture" width="512" height="512" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <span class="pfp-fallback" aria-hidden="true">
+<svg class="art-svg" viewBox="0 0 240 200" role="img" aria-label="Ink drawing of a moon wrapped in blossoms">
             <circle class="th" cx="126" cy="94" r="70" stroke-dasharray="2 8"/>
             <circle class="fg" cx="126" cy="94" r="56"/>
             <circle class="th" cx="108" cy="74" r="10"/><circle class="th" cx="144" cy="88" r="7"/><circle class="th" cx="116" cy="118" r="6"/>
@@ -480,6 +555,10 @@
               <circle cx="168" cy="30" r="1.8"/><circle cx="30" cy="120" r="1.6" opacity=".7"/>
             </g>
           </svg>
+              </span>
+            </span>
+            <svg class="pfp-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.2l2.4 8.4 8.4 2.4-8.4 2.4-2.4 8.4-2.4-8.4-8.4-2.4 8.4-2.4z" fill="currentColor"/></svg>
+          </div>
         </div>
         <div class="baby-body">
           <h3>Sam <span class="tag">gf</span></h3>
@@ -489,7 +568,12 @@
 
       <article class="baby">
         <div class="baby-art">
-          <svg class="art-svg" viewBox="0 0 240 200" role="img" aria-label="Ink drawing of a rabbit sitting in a crescent moon">
+          <div class="pfp" data-pfp="lu">
+            <span class="pfp-halo" aria-hidden="true"></span>
+            <span class="pfp-frame">
+              <img class="pfp-img" alt="Lu's Discord profile picture" width="512" height="512" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <span class="pfp-fallback" aria-hidden="true">
+<svg class="art-svg" viewBox="0 0 240 200" role="img" aria-label="Ink drawing of a rabbit sitting in a crescent moon">
             <path class="fg" d="M119 36 A60 60 0 1 0 170 127 A52 52 0 1 1 119 36 Z"/>
             <path class="th" d="M118 52 A47 47 0 0 0 143 142" stroke-dasharray="1 6"/>
             <circle class="fg" cx="181" cy="139" r="6.6"/>
@@ -512,6 +596,10 @@
               <circle cx="70" cy="32" r="1.5" opacity=".7"/><circle cx="178" cy="164" r="1.6" opacity=".7"/>
             </g>
           </svg>
+              </span>
+            </span>
+            <svg class="pfp-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.2l2.4 8.4 8.4 2.4-8.4 2.4-2.4 8.4-2.4-8.4-8.4-2.4 8.4-2.4z" fill="currentColor"/></svg>
+          </div>
         </div>
         <div class="baby-body">
           <h3>Lu</h3>
@@ -521,7 +609,12 @@
 
       <article class="baby">
         <div class="baby-art">
-          <svg class="art-svg" viewBox="0 0 240 200" role="img" aria-label="Ink drawing of an angel with a halo and open wings">
+          <div class="pfp" data-pfp="angel">
+            <span class="pfp-halo" aria-hidden="true"></span>
+            <span class="pfp-frame">
+              <img class="pfp-img" alt="angel's Discord profile picture" width="512" height="512" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <span class="pfp-fallback" aria-hidden="true">
+<svg class="art-svg" viewBox="0 0 240 200" role="img" aria-label="Ink drawing of an angel with a halo and open wings">
             <ellipse class="shade" cx="120" cy="184" rx="52" ry="5"/>
             <g class="fg">
               <path d="M104 80 C88 62 68 48 44 38 C34 35 27 42 31 50 C25 56 26 64 34 68 C28 74 30 82 40 84 C36 92 42 98 52 96 C52 106 62 112 72 108 C80 118 94 122 104 116 Z"/>
@@ -547,6 +640,10 @@
               <path d="M172 132 l1.4 3.4 3.4 1.4 -3.4 1.4 -1.4 3.4 -1.4-3.4 -3.4-1.4 3.4-1.4z" opacity=".7"/>
             </g>
           </svg>
+              </span>
+            </span>
+            <svg class="pfp-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.2l2.4 8.4 8.4 2.4-8.4 2.4-2.4 8.4-2.4-8.4-8.4-2.4 8.4-2.4z" fill="currentColor"/></svg>
+          </div>
         </div>
         <div class="baby-body">
           <h3>angel</h3>
@@ -556,7 +653,12 @@
 
       <article class="baby">
         <div class="baby-art">
-          <svg class="art-svg" viewBox="0 0 240 200" role="img" aria-label="Ink drawing of a sitting cat">
+          <div class="pfp" data-pfp="kiro">
+            <span class="pfp-halo" aria-hidden="true"></span>
+            <span class="pfp-frame">
+              <img class="pfp-img" alt="kiro's Discord profile picture" width="512" height="512" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <span class="pfp-fallback" aria-hidden="true">
+<svg class="art-svg" viewBox="0 0 240 200" role="img" aria-label="Ink drawing of a sitting cat">
             <ellipse class="shade" cx="122" cy="191" rx="64" ry="5"/>
             <path class="fg" d="M166 158 C181 166 182 182 166 188 C150 193 128 193 112 191 C103 190 100 183 105 178 C110 174 118 177 117 183 C132 187 151 185 161 178 C169 172 164 164 157 161 Z"/>
             <path class="ln" d="M85 82 C75 88 71 99 71 112 C71 128 75 142 78 154 C79 162 79 170 79 176 C79 183 85 188 91 187 C97 186 99 182 99 177 L99 152 C99 138 104 126 112 118"/>
@@ -581,6 +683,10 @@
             <path class="dn" d="M77 63 C64 60 52 56 42 52 M76 68 C64 69 52 72 43 76 M79 73 C69 78 61 84 55 90"/>
             <path class="dn" d="M132 61 C145 58 157 54 168 50 M133 66 C145 67 157 70 166 74 M130 71 C140 76 148 82 154 88"/>
           </svg>
+              </span>
+            </span>
+            <svg class="pfp-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.2l2.4 8.4 8.4 2.4-8.4 2.4-2.4 8.4-2.4-8.4-8.4-2.4 8.4-2.4z" fill="currentColor"/></svg>
+          </div>
         </div>
         <div class="baby-body">
           <h3>kiro</h3>
@@ -590,7 +696,12 @@
 
       <article class="baby">
         <div class="baby-art">
-          <svg class="art-svg" viewBox="0 0 240 200" role="img" aria-label="Ink drawing of two theatre masks">
+          <div class="pfp" data-pfp="iris">
+            <span class="pfp-halo" aria-hidden="true"></span>
+            <span class="pfp-frame">
+              <img class="pfp-img" alt="iris's Discord profile picture" width="512" height="512" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <span class="pfp-fallback" aria-hidden="true">
+<svg class="art-svg" viewBox="0 0 240 200" role="img" aria-label="Ink drawing of two theatre masks">
             <g transform="translate(148 88) rotate(10)">
               <path class="fg" d="M-27 -28 C-27 -37 27 -37 27 -28 C27 8 17 36 0 36 C-17 36 -27 8 -27 -28 Z"/>
               <path class="dn" d="M-17 -15 C-12 -8 -6 -8 -2 -12 M2 -12 C6 -8 12 -8 17 -15"/>
@@ -613,6 +724,10 @@
               <circle cx="178" cy="22" r="1.5" opacity=".7"/><circle cx="66" cy="164" r="1.5" opacity=".7"/>
             </g>
           </svg>
+              </span>
+            </span>
+            <svg class="pfp-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.2l2.4 8.4 8.4 2.4-8.4 2.4-2.4 8.4-2.4-8.4-8.4-2.4 8.4-2.4z" fill="currentColor"/></svg>
+          </div>
         </div>
         <div class="baby-body">
           <h3>iris</h3>
@@ -622,7 +737,12 @@
 
       <article class="baby">
         <div class="baby-art">
-          <svg class="art-svg" viewBox="0 0 240 200" role="img" aria-label="Ink drawing of a cat with a star tag beside a crescent moon">
+          <div class="pfp" data-pfp="enzo">
+            <span class="pfp-halo" aria-hidden="true"></span>
+            <span class="pfp-frame">
+              <img class="pfp-img" alt="enzo's Discord profile picture" width="512" height="512" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <span class="pfp-fallback" aria-hidden="true">
+<svg class="art-svg" viewBox="0 0 240 200" role="img" aria-label="Ink drawing of a cat with a star tag beside a crescent moon">
             <path class="th" d="M200 24 A25 25 0 1 0 219 63 A19.5 19.5 0 1 1 200 24 Z" style="fill:var(--panel, var(--paper))"/>
             <g fill="currentColor">
               <path d="M218 18 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6-4 -4-1.6 4-1.6z" opacity=".85"/>
@@ -656,6 +776,10 @@
               <path class="sl" d="M0 -4.6 l1.4 2.9 3.2 .4 -2.3 2.2 .6 3.2 -2.9-1.6 -2.9 1.6 .6-3.2 -2.3-2.2 3.2-.4z"/>
             </g>
           </svg>
+              </span>
+            </span>
+            <svg class="pfp-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.2l2.4 8.4 8.4 2.4-8.4 2.4-2.4 8.4-2.4-8.4-8.4-2.4 8.4-2.4z" fill="currentColor"/></svg>
+          </div>
         </div>
         <div class="baby-body">
           <h3>enzo <span class="tag">the kitty</span></h3>
@@ -665,7 +789,12 @@
 
       <article class="baby wide">
         <div class="baby-art">
-          <svg class="art-svg" viewBox="0 0 240 200" role="img" aria-label="Ink drawing of a Christmas tree">
+          <div class="pfp" data-pfp="madz">
+            <span class="pfp-halo" aria-hidden="true"></span>
+            <span class="pfp-frame">
+              <img class="pfp-img" alt="madz's Discord profile picture" width="512" height="512" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <span class="pfp-fallback" aria-hidden="true">
+<svg class="art-svg" viewBox="0 0 240 200" role="img" aria-label="Ink drawing of a Christmas tree">
             <ellipse class="shade" cx="120" cy="188" rx="46" ry="4.5"/>
             <path class="fg" d="M120 42 L139 72 L128 72 L151 106 L136 106 L160 140 L130 140 L130 152 L110 152 L110 140 L80 140 L104 106 L89 106 L112 72 L101 72 Z"/>
             <path class="ln" d="M103 164 L137 164 L132 184 L108 184 Z"/>
@@ -692,6 +821,10 @@
               <path d="M44 156 l1.5 3.6 3.6 1.5 -3.6 1.5 -1.5 3.6 -1.5-3.6 -3.6-1.5 3.6-1.5z" opacity=".8"/>
             </g>
           </svg>
+              </span>
+            </span>
+            <svg class="pfp-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.2l2.4 8.4 8.4 2.4-8.4 2.4-2.4 8.4-2.4-8.4-8.4-2.4 8.4-2.4z" fill="currentColor"/></svg>
+          </div>
         </div>
         <div class="baby-body">
           <h3>madz</h3>
@@ -728,5 +861,114 @@
 </footer>
 
 
+<script>
+(function () {
+  /* ID-urile de Discord: pune ID-ul fiecaruia intre ghilimele.
+     Discord > Settings > Advanced > Developer Mode, apoi click dreapta pe user > Copy User ID.
+     Cand schimba poza de profil, pagina o preia automat la urmatoarea vizita. */
+  var DISCORD_IDS = {
+    moonie: "",
+    sam: "",
+    lu: "",
+    angel: "",
+    kiro: "",
+    iris: "",
+    enzo: "",
+    madz: ""
+  };
+
+  var targets = document.querySelectorAll("[data-pfp]");
+  if (!targets.length) return;
+
+  var CDN = "https://cdn.discordapp.com/";
+  var DEFAULT_AVATAR = CDN + "embed/avatars/";
+  var CACHE_KEY = "discord-pfp:";
+
+  function valid(id) { return /^\d{17,20}$/.test(id); }
+
+  function defaultAvatar(id) {
+    try {
+      var index = Number((BigInt(id) >> BigInt(22)) % BigInt(6));
+      return DEFAULT_AVATAR + index + ".png";
+    } catch (e) {
+      return DEFAULT_AVATAR + "0.png";
+    }
+  }
+
+  function sized(url, size) {
+    if (!url) return "";
+    return url + (url.indexOf("?") === -1 ? "?" : "&") + "size=" + size;
+  }
+
+  function show(el, url) {
+    var img = el.querySelector(".pfp-img");
+    if (!img || !url) return;
+    var id = el.getAttribute("data-id") || "";
+    img.onload = function () {
+      img.onerror = null;
+      el.classList.add("has-pfp");
+    };
+    img.onerror = function () {
+      if (img.src !== defaultAvatar(id)) {
+        img.src = defaultAvatar(id);
+      } else {
+        img.removeAttribute("src");
+        el.classList.remove("has-pfp");
+      }
+    };
+    img.src = url;
+  }
+
+  function fromCache(id) {
+    try {
+      var raw = localStorage.getItem(CACHE_KEY + id);
+      if (!raw) return "";
+      var item = JSON.parse(raw);
+      return item && item.url ? item.url : "";
+    } catch (e) { return ""; }
+  }
+
+  function save(id, url) {
+    try { localStorage.setItem(CACHE_KEY + id, JSON.stringify({ url: url, at: Date.now() })); } catch (e) {}
+  }
+
+  function lookup(id) {
+    var first = fetch("https://japi.rest/discord/v1/user/" + encodeURIComponent(id), { cache: "no-store" })
+      .then(function (res) { if (!res.ok) throw new Error("japi"); return res.json(); })
+      .then(function (json) {
+        var user = json && json.data;
+        if (!user || user.id !== id) throw new Error("japi-empty");
+        return user.avatarURL || user.defaultAvatarURL || defaultAvatar(id);
+      });
+
+    var second = function () {
+      return fetch("https://discord-lookup.lookupbotdc.workers.dev/search/" + encodeURIComponent(id), { cache: "no-store" })
+        .then(function (res) { if (!res.ok) throw new Error("lookup"); return res.json(); })
+        .then(function (json) {
+          if (!json || !json.user) throw new Error("lookup-empty");
+          return json.avatar_url || defaultAvatar(id);
+        });
+    };
+
+    return first.catch(second);
+  }
+
+  targets.forEach(function (el) {
+    var key = el.getAttribute("data-pfp");
+    var id = (DISCORD_IDS[key] || "").trim();
+    if (!valid(id)) return;
+    el.setAttribute("data-id", id);
+
+    var cached = fromCache(id);
+    if (cached) show(el, sized(cached, 256));
+
+    lookup(id).then(function (url) {
+      url = sized(url, 256);
+      show(el, url);
+      save(id, url);
+    }).catch(function () {});
+  });
+})();
+</script>
 </body>
 </html>
